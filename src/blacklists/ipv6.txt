@@ -7,6 +7,14 @@
 # License: GPL-3.0
 #
 # Format: IPv6 Plain Text
-# Last modified: 14 May 2026
+# Last modified: 7 December 2026
 # Expires: 24 hours
 #
+
+2001:ac8:27:89::a02d
+2001:ac8:29:84::a01d
+2001:bc8:711:5854:dc00:1ff:fe18:ba53
+240e:3b2:1959:e4b0:b282:e2ff:fe48:d1ca
+240e:3b2:195a:8b20:b282:e2ff:fe48:d1ca
+2a01:e0a:2e2:aa40:b15d:5d28:6f4a:8d53
+2a04:cec0:1185:34f2:a150:7081:caed:448e
