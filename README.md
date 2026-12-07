@@ -711,4 +711,4 @@ crypto security, crypto firewall, crypto scam protection, phishing protection, m
 
 [⬆ back to top](#table-of-contents-)
 
-<p align="center">Made with ❤️ for the Decentralized World.</p>
+<p align="center">Made with ❤️ for the Decentralized AI World.</p>
