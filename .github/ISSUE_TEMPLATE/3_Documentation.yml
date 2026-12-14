@@ -1,0 +1,142 @@
+name: "📚 Documentation Issue"
+description: "Report documentation errors, outdated information or request new documentation."
+title: "[Documentation]: "
+labels: ["documentation 📄", "Needs Triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before submitting a documentation issue
+
+        Thank you for helping improve Crypto Firewall's documentation. Use this form to report inaccurate, missing, unclear or outdated information, or to suggest additional documentation and examples.
+
+        - Search [existing issues](https://github.com/chartingshow/crypto-firewall/issues?q=is%3Aissue) and review the [latest README](https://github.com/chartingshow/crypto-firewall/blob/master/README.md) before submitting a report.
+        - For a technical defect rather than a documentation issue, use the [Bug Report](https://github.com/chartingshow/crypto-firewall/issues/new?template=1_BUG_REPORT.yml).
+        - For incorrect blocking or missing threats, use the [False Positive Report](https://github.com/chartingshow/crypto-firewall/issues/new?template=false-positive.yml) or [False Negative Report](https://github.com/chartingshow/crypto-firewall/issues/new?template=false-negative.yml).
+        - For security vulnerabilities in Crypto Firewall itself, follow the [Security Policy](https://github.com/chartingshow/crypto-firewall/blob/master/SECURITY.md).
+
+        **Public report safety:** Remove credentials, private keys, seed phrases, access tokens, personal information and sensitive URL parameters from reports and attachments. Defang suspicious URLs and domains. Do not upload live malware.
+
+  - type: dropdown
+    id: documentation-category
+    attributes:
+      label: "Documentation category"
+      description: "Select all categories that apply to your report."
+      multiple: true
+      options:
+        - Incorrect or misleading information
+        - Outdated information
+        - Missing documentation / additional information
+        - Unclear instructions / insufficient explanation
+        - Installation / configuration instructions
+        - Missing examples / tutorials
+        - Broken link / invalid reference
+        - Typographical / grammatical error
+        - Formatting / layout / accessibility
+        - Translation / localisation
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: documentation-area
+    attributes:
+      label: "Affected documentation area"
+      description: "Select the documentation that needs attention, if known."
+      multiple: true
+      options:
+        - README / project overview
+        - Installation / subscription / setup guides
+        - Filter list / module / dataset documentation
+        - Threat categories / indicator definitions
+        - Filtering syntax / configuration examples
+        - Browser / DNS / hosts / firewall integration guides
+        - Troubleshooting / frequently asked questions
+        - Scripts / automation / developer documentation
+        - Contributing / security / project policies
+        - Changelog / release notes
+        - Website / external project documentation
+        - Other / unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: filter-list
+    attributes:
+      label: "Crypto Firewall edition or dataset"
+      description: "Select any relevant editions or datasets. Leave blank if the issue is general."
+      multiple: true
+      options:
+        - Lite Version
+        - Full Version
+        - Mega Version
+        - Beta Version
+        - Hosts - Domains Only
+        - Hosts - Domains and IPs
+        - Crypto Annoyances
+        - Individual filter module
+        - Standalone blocklist / threat intelligence dataset
+        - OFAC sanctions dataset
+        - Other
+        - Unknown / not applicable
+    validations:
+      required: false
+
+  - type: input
+    id: source-file
+    attributes:
+      label: "Documentation location"
+      description: "Provide a file path, section heading, page URL or line reference, if known. For new documentation, identify where it could be added."
+      placeholder: "e.g. README.md — Installation section"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Documentation issue or request"
+      description: "Describe the problem or the information that is missing. Explain who is affected or why the addition would be useful. Quote the relevant passage if helpful."
+      placeholder: "What is incorrect, unclear, outdated or missing?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: "Suggested correction or improvement"
+      description: "Suggest revised wording, a new section, an example or a better explanation, if possible. You do not need to provide a complete solution."
+      placeholder: "What should be corrected, clarified or added?"
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Supporting evidence and references"
+      description: "Provide relevant documentation links, screenshots, authoritative references or examples. Include the software version, release tag or date if relevant."
+      placeholder: "Links, references, screenshots or examples..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional context"
+      description: "Provide any other useful information, such as the intended audience, related issues or whether you would like to submit a pull request."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: "Submission checklist"
+      description: "Please confirm the following before submitting."
+      options:
+        - label: "I have searched for existing reports to avoid duplicates."
+          required: true
+        - label: "I have reviewed the latest available relevant documentation, or explained why I could not."
+          required: true
+        - label: "I have removed sensitive information and defanged any suspicious URLs or domains."
+          required: true
+        - label: "I agree to follow the project's Code of Conduct."
+          required: true
