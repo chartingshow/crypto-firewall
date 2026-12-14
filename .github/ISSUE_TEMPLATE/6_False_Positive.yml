@@ -1,0 +1,169 @@
+name: "False Positive Report"
+description: "Report a legitimate resource incorrectly blocked or classified, or a filtering rule causing unintended breakage."
+title: "[False Positive]: "
+labels: ["False Positive", "Needs Triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Crypto Firewall.
+
+        Use this form to report an incorrect block, threat classification, or filtering rule that interferes with legitimate functionality. For a missing threat or unwanted resource, use the False Negative Report instead.
+
+        Search [existing issues](https://github.com/chartingshow/crypto-firewall/issues?q=is%3Aissue) before submitting. For vulnerabilities in Crypto Firewall itself, follow our [Security Policy](https://github.com/chartingshow/crypto-firewall/blob/master/SECURITY.md).
+
+        **Public report safety:** Defang suspicious domains and URLs (e.g. `example[.]com` or `hxxps://example[.]com/path`). Do not include private keys, seed phrases, credentials, personal information, sensitive URL parameters, or live malware attachments.
+
+        Reports are subject to independent review. Submission does not guarantee removal or allowlisting.
+
+  - type: textarea
+    id: indicators
+    attributes:
+      label: "Affected resource or indicator"
+      description: "Enter the affected domain, URL, IP address, public wallet address, transaction hash, filtering rule or other identifier. Use one entry per line; group only closely related entries."
+      placeholder: |
+        example.com
+        https://example.com/path
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: indicator-type
+    attributes:
+      label: "Resource or indicator type"
+      description: "Select the most relevant type."
+      options:
+        - Domain / subdomain
+        - URL
+        - IPv4 / IPv6 address
+        - CIDR range / network
+        - Autonomous system number (ASN)
+        - Cryptocurrency wallet address
+        - Cryptocurrency transaction hash
+        - Mining pool
+        - Email address
+        - Telephone number / spam-call resource
+        - Browser extension / software package
+        - Network or cosmetic filtering rule
+        - Other / unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: filter-list
+    attributes:
+      label: "Crypto Firewall edition or dataset"
+      description: "Select the affected list, module or dataset, if known."
+      multiple: true
+      options:
+        - Lite Version
+        - Full Version
+        - Mega Version
+        - Beta Version
+        - Hosts - Domains Only
+        - Hosts - Domains and IPs
+        - Crypto Annoyances
+        - Individual filter module
+        - Standalone blocklist / threat intelligence dataset
+        - OFAC sanctions dataset
+        - Other
+        - Unknown / not applicable
+    validations:
+      required: false
+
+  - type: input
+    id: source-file
+    attributes:
+      label: "Affected file, module or list URL"
+      description: "If known, provide the repository path, list subscription URL, module name or upstream source."
+      placeholder: "src/blacklists/full-version.txt"
+    validations:
+      required: false
+
+  - type: input
+    id: environment
+    attributes:
+      label: "Filtering software and environment"
+      description: "Include the application, version, browser or operating system, where applicable."
+      placeholder: "e.g. Brave, uBlock Origin, Pi-hole, NextDNS, pfSense, Suricata"
+    validations:
+      required: false
+
+  - type: input
+    id: list-version
+    attributes:
+      label: "Filter list version or last update"
+      description: "Provide the list version, commit SHA or last successful update date, if known."
+      placeholder: "YYYY-MM-DD or commit SHA"
+    validations:
+      required: false
+
+  - type: textarea
+    id: explanation
+    attributes:
+      label: "Why is this a false positive?"
+      description: "Explain what has been incorrectly blocked or classified, the expected behaviour, and why the affected resource should be treated differently. Disclose any relevant relationship to the resource."
+      placeholder: "Describe the incorrect classification or broken functionality and its impact."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Steps to reproduce or confirm the issue"
+      description: "If applicable, describe how the issue occurs, including whether a filtering log identifies Crypto Firewall as the source. Do not disable security protections or visit suspicious resources solely to reproduce the issue."
+      placeholder: |
+        1. ...
+        2. ...
+        Observed behaviour: ...
+        Expected behaviour: ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: matched-rule
+    attributes:
+      label: "Matched filtering rule or dataset entry"
+      description: "Paste the relevant rule, entry or sanitised log excerpt, if available."
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Supporting evidence and references"
+      description: "Provide safe public references, screenshots, sanitised logs or other evidence supporting the correction. For blockchain entries, include the network and public explorer reference; for sanctions entries, include the relevant authoritative source."
+    validations:
+      required: false
+
+  - type: input
+    id: first-observed
+    attributes:
+      label: "Date first observed"
+      placeholder: "YYYY-MM-DD (UTC if known)"
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional context"
+      description: "Optional: suggest a narrowly scoped correction, mention an upstream issue, or provide any other relevant information."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Submission checklist"
+      options:
+        - label: "I have searched for existing reports to avoid duplicates."
+          required: true
+        - label: "I have checked the latest available Crypto Firewall list where applicable, or explained why I could not."
+          required: true
+        - label: "I have removed sensitive information and defanged suspicious domains and URLs."
+          required: true
+        - label: "I agree to follow the project's [Code of Conduct](https://github.com/chartingshow/crypto-firewall/blob/master/CODE_OF_CONDUCT.md)."
+          required: true
