@@ -1,0 +1,184 @@
+name: "⚠️ Security Issue"
+description: Report security threats, attack patterns or propose improvements to Crypto Firewall's security protections.
+title: "[Security]: "
+labels:
+  - "Threat Intelligence"
+  - "Needs Triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before submitting a security issue
+
+        Thank you for helping improve Crypto Firewall's security protections. Use this public form to report emerging threats, publicly documented attack patterns, defensive detection opportunities or security protection improvements.
+
+        **This form creates a public GitHub issue. Do not use it to disclose non-public vulnerabilities in Crypto Firewall, Charting Show services or third-party systems.**
+
+        For a suspected vulnerability in Crypto Firewall itself, follow the [Security Policy](https://github.com/chartingshow/crypto-firewall/blob/master/SECURITY.md) and use [Security Advisories](https://github.com/chartingshow/crypto-firewall/security/advisories) if private vulnerability reporting is enabled. If no private channel is available, ask the maintainers for a preferred private security contact without revealing vulnerability details.
+
+        For a specific incorrectly blocked resource, use the [False Positive Report](https://github.com/chartingshow/crypto-firewall/issues/new?template=false-positive.yml). For a specific missing or undetected indicator, use the [False Negative Report](https://github.com/chartingshow/crypto-firewall/issues/new?template=false-negative.yml).
+
+        Do not publish credentials, seed phrases, private keys, access tokens, personal information, live malware, exploit payloads or confidential intelligence. Defang suspicious domains and URLs (e.g. `example[.]com` and `hxxps://example[.]com`). Do not perform additional attacks or unauthorised testing to complete this report.
+
+        Only submit information authorised for public release (TLP:CLEAR if a Traffic Light Protocol marking applies). Reports are reviewed independently; submission does not guarantee implementation.
+
+  - type: dropdown
+    id: security-category
+    attributes:
+      label: Security category
+      description: Select all categories relevant to this report.
+      multiple: true
+      options:
+        - Emerging threat / attack campaign
+        - Website exploitation / vulnerable plugin abuse
+        - Brute-force / credential stuffing
+        - Administrative interface probing / reconnaissance
+        - Phishing / credential theft
+        - Scam / fraud / pig butchering
+        - Malware / ransomware
+        - Cryptojacking / unauthorised mining
+        - Botnet / command and control (C2)
+        - Malicious infrastructure / network abuse
+        - Cryptocurrency / blockchain security threats
+        - Malicious browser extensions / software supply chain
+        - Data exfiltration / privacy threats
+        - Defensive detection / mitigation improvement
+        - Other / unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: report-type
+    attributes:
+      label: Type of security report
+      description: Select the primary purpose of this submission.
+      options:
+        - Publicly documented threat intelligence
+        - Active or emerging threat campaign (public information only)
+        - Attack pattern / detection research
+        - Proposed defensive filtering or mitigation improvement
+        - Other / unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Crypto Firewall edition or dataset
+      description: Select affected or relevant components, if known.
+      multiple: true
+      options:
+        - Lite Version
+        - Full Version
+        - Mega Version
+        - Beta Version
+        - Hosts - Domains Only
+        - Hosts - Domains and IPs
+        - Crypto Annoyances
+        - Individual filter module
+        - Standalone blocklist / threat intelligence dataset
+        - OFAC sanctions dataset
+        - Other
+        - Unknown / not applicable
+    validations:
+      required: false
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: Affected file, module or list URL
+      description: Identify the relevant Crypto Firewall component, if known.
+      placeholder: Repository file path, module name or list URL
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Security threat or protection issue
+      description: Describe the threat, observed behaviour or defensive gap using public, non-sensitive information. Explain why it is relevant to Crypto Firewall.
+      placeholder: What is happening, what protection is needed, and who or what could be affected?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: threat-status
+    attributes:
+      label: Threat status
+      description: Select the status supported by the available evidence. This is not a verified severity assessment.
+      options:
+        - Active / ongoing (publicly reported)
+        - Recently observed
+        - Historical / no longer active
+        - Proposed preventative improvement
+        - Unknown / not applicable
+    validations:
+      required: false
+
+  - type: input
+    id: date-observed
+    attributes:
+      label: Date first observed or publicly disclosed
+      description: Include a date and timezone if relevant.
+      placeholder: YYYY-MM-DD (UTC if known)
+    validations:
+      required: false
+
+  - type: textarea
+    id: indicators
+    attributes:
+      label: Related indicators of compromise (IOCs)
+      description: Provide publicly shareable contextual indicators, one per line. Defang suspicious domains and URLs. For a blockchain indicator, identify the network. Use the False Negative form for individual missing blocklist entries.
+      placeholder: Public campaign indicators, CVE identifiers, or other non-sensitive references
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence and references
+      description: Provide public advisories, reputable research, sanitised observations, or an explanation of the evidence supporting the proposed improvement. Distinguish confirmed facts from hypotheses. Do not include exploit code, private reports or live malware.
+      placeholder: Public advisory or CVE references, safe research links, or a defensive rationale
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Security impact and affected users
+      description: Explain the potential consequences, affected platforms and scope, if known. Do not include victim identities or confidential details.
+      placeholder: Potential impact, affected environments and limitations of the available evidence
+    validations:
+      required: false
+
+  - type: textarea
+    id: proposed-protection
+    attributes:
+      label: Suggested defensive protection or mitigation
+      description: Describe a proposed detection objective, filtering improvement or mitigation at a defensive level. Consider compatibility and possible false positives. A complete solution is not required.
+      placeholder: Suggested protection, intended behaviour and potential side effects
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Include related public issues, upstream sources, relevant affiliations or other non-sensitive information.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Submission checklist
+      description: Confirm all requirements before submitting this public security report.
+      options:
+        - label: I have searched existing issues to avoid duplicate reports.
+          required: true
+        - label: This report contains only information authorised for public release and does not disclose a non-public vulnerability.
+          required: true
+        - label: I have removed sensitive information, excluded exploit payloads and live malware, and defanged suspicious domains and URLs.
+          required: true
+        - label: I agree to follow the project's [Code of Conduct](https://github.com/chartingshow/crypto-firewall/blob/master/CODE_OF_CONDUCT.md).
+          required: true
