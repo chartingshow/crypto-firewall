@@ -1,0 +1,493 @@
+# Crypto Firewall - bulk threat intelligence and definitions maintenance
+name: 🛑 Submit New Threats / Update Definitions
+description: Submit new threats, bulk indicators of compromise or updates to existing Crypto Firewall definitions.
+labels:
+  - Threat Intelligence
+  - Needs Triage
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        ## 1. Threat summary and definition updates
+
+        Use this form for related indicators, campaign intelligence, bulk submissions, upstream feed updates or coordinated maintenance of Crypto Firewall definitions. Maintainers may also use it as a recurring update worklist.
+
+        For a single missed indicator, use the [False Negative Report](https://github.com/chartingshow/crypto-firewall/issues/new?template=false-negative.yml). For an incorrect block, use the [False Positive Report](https://github.com/chartingshow/crypto-firewall/issues/new?template=false-positive.yml). For broader detection research without a concrete definition update, use the [Security Issue](https://github.com/chartingshow/crypto-firewall/issues/new?template=4_SECURITY_ISSUE.yml).
+
+        **This is a public issue.** Submit only information authorised for public release (TLP:CLEAR if marked). Do not disclose non-public vulnerabilities; follow the [Security Policy](https://github.com/chartingshow/crypto-firewall/blob/master/SECURITY.md). Never include credentials, seed phrases, private keys, victim details, access tokens, live malware, exploit payloads or sensitive URL parameters. Defang suspicious URLs and domains. Do not revisit suspicious sites or conduct unauthorised testing to gather evidence. Submission does not guarantee inclusion.
+  - type: dropdown
+    id: update-type
+    attributes:
+      label: Type of update
+      description: Select the requested maintenance actions. Explain mixed actions in the worklist.
+      multiple: true
+      options:
+        - Add new threat indicators
+        - Bulk / campaign indicator submission
+        - Refresh existing definitions or upstream feed
+        - Correct indicator metadata or classification
+        - Deduplicate / normalise existing entries
+        - Remove expired or obsolete entries (not false-positive appeals)
+        - Update filtering / detection rules
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: threat-category
+    attributes:
+      label: Threat or content category
+      description: Select applicable categories; a maintenance-only update may use the last option.
+      multiple: true
+      options:
+        - Phishing / credential theft
+        - Bank phishing
+        - Scam / fraud
+        - Pig butchering / investment scam
+        - Malware / malicious scripts
+        - Ransomware / extortion
+        - Cryptojacking / unauthorised mining
+        - Botnet / command and control (C2)
+        - Malicious infrastructure / hosting abuse
+        - Malicious browser extension / software package
+        - Potentially unwanted program (PUP)
+        - Malicious wallet / suspicious transaction
+        - Sanctions / OFAC compliance
+        - Email abuse / spam calls
+        - Advertising / tracking / crypto annoyances
+        - Misleading content / fake news
+        - Other abuse
+        - Maintenance only / unknown
+    validations:
+      required: true
+  - type: textarea
+    id: update-worklist
+    attributes:
+      label: Title of threat and list of updates
+      description: Use a Markdown task list for concrete proposed changes. Group related work and state the action
+        and target for each item. For recurring maintenance, list the relevant modules or feeds.
+      placeholder: |-
+        - [ ] Add indicators associated with the reported campaign
+        - [ ] Refresh the relevant definition file
+        - [ ] Review duplicates or expired entries
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Threat description and scope
+      description: Describe the activity, observed behaviour, affected platforms and why the changes are justified.
+        Distinguish observed facts from inference. For maintenance, describe what has changed and why.
+      placeholder: Threat or campaign summary, affected resources and expected outcome...
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Crypto Firewall edition or dataset
+      description: Select affected or target editions and datasets, if known.
+      multiple: true
+      options:
+        - Lite Version
+        - Full Version
+        - Mega Version
+        - Beta Version
+        - Hosts - Domains Only
+        - Hosts - Domains and IPs
+        - Crypto Annoyances
+        - Individual filter module
+        - Standalone blocklist / threat intelligence dataset
+        - OFAC sanctions dataset
+        - Other
+        - Unknown / not applicable
+    validations:
+      required: false
+  - type: textarea
+    id: affected-component
+    attributes:
+      label: Target files, modules or upstream feeds
+      description: List source file paths, filter modules, dataset URLs or upstream feeds. Identify the source of
+        truth rather than only generated output where possible.
+      placeholder: Repository path, module name or public feed reference...
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |-
+        ## 2. Evidence, provenance and assessment
+
+        Supply enough public evidence to justify the proposed changes. For mixed or bulk submissions, map evidence to individual indicators or clearly defined groups. Do not label an entire shared service or network as malicious based on a single abusive customer.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Links and supporting evidence
+      description: Provide public references, sanitised observations or upstream change records. Identify source,
+        publication or retrieval date, and which indicators each source supports. Defang links that lead to suspicious
+        content. For sanctions, cite the authoritative official list and relevant record.
+      placeholder: |-
+        Source / reference:
+        Published or retrieved (UTC):
+        Relevant indicators or group:
+        Observed behaviour or maintenance rationale:
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots and supporting attachments
+      description: Attach redacted screenshots or safe text/CSV evidence. Remove personal information, secrets and
+        sensitive metadata. Do not upload executable files, live malware or exploit payloads.
+      placeholder: Drag and drop safe attachments or describe the evidence...
+    validations:
+      required: false
+  - type: dropdown
+    id: source-type
+    attributes:
+      label: Intelligence source type
+      description: Select how the information was obtained.
+      multiple: true
+      options:
+        - Direct observation / first-hand report
+        - Public security research / advisory
+        - Public threat intelligence feed
+        - Official sanctions or government source
+        - Upstream filter list / repository change
+        - Internal project maintenance / review
+        - Other / unknown
+    validations:
+      required: false
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Reporter confidence
+      description: Self-assessed confidence in the classification, not a maintainer verification status.
+      multiple: false
+      options:
+        - High - direct evidence or authoritative corroboration
+        - Medium - credible evidence with some uncertainty
+        - Low - preliminary or incomplete evidence
+        - Mixed - see per-indicator evidence
+        - Not assessed / maintenance only
+    validations:
+      required: false
+  - type: dropdown
+    id: threat-status
+    attributes:
+      label: Threat or indicator status
+      description: Report the most relevant status, if known.
+      multiple: false
+      options:
+        - Active / ongoing
+        - Recently observed; current status unknown
+        - Historical / inactive
+        - Expired / reassigned / no longer applicable
+        - Mixed - see per-indicator evidence
+        - Unknown / maintenance only
+    validations:
+      required: false
+  - type: input
+    id: first-seen
+    attributes:
+      label: First observed (UTC)
+      description: Earliest observation or source publication date, if known. Use YYYY-MM-DD or ISO 8601 UTC.
+      placeholder: YYYY-MM-DD
+    validations:
+      required: false
+  - type: input
+    id: last-seen
+    attributes:
+      label: Last observed or verified (UTC)
+      description: Most recent observation or source verification date, if known. Use YYYY-MM-DD or ISO 8601 UTC.
+      placeholder: YYYY-MM-DD
+    validations:
+      required: false
+  - type: textarea
+    id: scope-risk
+    attributes:
+      label: Scope, collateral impact and review criteria
+      description: Explain why the proposed scope is proportionate. For shared hosting, CDNs, IP ranges, ASNs or
+        gateways, identify narrower alternatives and any potential impact on legitimate resources. For removal or
+        expiry, explain the evidence and proposed review date.
+      placeholder: Potential false positives, narrower scope, expiry or revalidation criteria...
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |-
+        ## 3. Indicators of compromise (IOCs) and proposed definitions
+
+        Complete only relevant sections. Leave the others blank; do not enter `n/a`. Use one indicator per line, remove duplicates, and group closely related indicators in this issue. Include chain, ecosystem or other qualifiers as indicated. Use the evidence section or bulk evidence mapping below to associate each entry with its source and requested action.
+
+        Defang suspicious domains and URLs (e.g. `example[.]com`, `hxxps://example[.]com/path`). Do not remove meaningful path information except secrets and personal data. Never submit credentials or private keys. A proposed definition is not an approved block.
+  - type: textarea
+    id: ioc-i2p
+    attributes:
+      label: I2P websites
+      description: Provide I2P hostnames or public destination identifiers, with supporting context. Defang suspicious
+        addresses.
+      placeholder: example[.]i2p
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-ipfs
+    attributes:
+      label: IPFS websites and CIDs
+      description: Provide the relevant CID, content path or gateway URL; identify the specific abusive content
+        rather than requesting a blanket gateway block.
+      placeholder: CID | content path | defanged gateway URL (if relevant)
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-tor2web
+    attributes:
+      label: Tor2web websites
+      description: Provide the specific gateway hostname or URL associated with the content. Defang URLs and avoid
+        blanket blocks of shared gateways.
+      placeholder: Defanged gateway URL
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-tor
+    attributes:
+      label: Tor websites / onion services
+      description: Provide public onion service identifiers or defanged URLs, if authorised for public release.
+      placeholder: Defanged onion hostname or URL
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-urls
+    attributes:
+      label: URLs
+      description: Provide full relevant defanged URLs. Remove tokens, credentials and personal information; distinguish
+        specific paths from whole-domain requests.
+      placeholder: hxxps://example[.]com/path
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-folders
+    attributes:
+      label: Folders / URL paths
+      description: Provide the affected path with its hostname or URL context; explain whether the proposed match
+        is path-specific.
+      placeholder: example[.]com | /example-path/
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-subdomains
+    attributes:
+      label: Subdomains
+      description: Enter fully qualified subdomains only; identify any proposed wildcard scope separately in the
+        worklist.
+      placeholder: subdomain.example[.]com
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-domains
+    attributes:
+      label: Domains
+      description: Enter domains without URL schemes or paths. Explain if the entire domain rather than a specific
+        subdomain or path warrants blocking.
+      placeholder: example[.]com
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-packages
+    attributes:
+      label: Package names
+      description: Include ecosystem / registry, exact package name, affected version or version range and a public
+        advisory or registry reference if available.
+      placeholder: Ecosystem | package | version
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-ips
+    attributes:
+      label: IP addresses (IPv4 / IPv6)
+      description: Enter one IPv4 or IPv6 address per line; provide observation time and service context in evidence.
+        Do not assume shared addresses are malicious in their entirety.
+      placeholder: |-
+        192.0.2.1
+        2001:db8::1
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-asns
+    attributes:
+      label: Autonomous system numbers (ASNs)
+      description: Provide the ASN, operator and evidence for network-wide scope. Identify narrower alternatives
+        where possible.
+      placeholder: ASN | network operator
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-emails
+    attributes:
+      label: Email addresses
+      description: Provide only publicly reportable abuse indicators; do not include private victim addresses or
+        message contents. Defang if appropriate.
+      placeholder: abuse [at] example[.]com
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-wallets
+    attributes:
+      label: Cryptocurrency wallet addresses
+      description: Include blockchain, network and exact public address (case preserved where relevant). Explain
+        the link to the reported threat; proximity alone is not proof of wrongdoing.
+      placeholder: Blockchain | network | public wallet address
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-transactions
+    attributes:
+      label: Blockchain transactions
+      description: Include blockchain, network and exact public transaction hash; provide a public explorer or official
+        source reference in evidence.
+      placeholder: Blockchain | network | transaction hash
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-mining-pools
+    attributes:
+      label: Mining pool addresses
+      description: Provide the pool hostname or public endpoint, port and protocol if known, and evidence of abusive
+        use. Defang suspicious URLs.
+      placeholder: Host | port | protocol
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-cidrs
+    attributes:
+      label: CIDR ranges / network prefixes
+      description: Provide IPv4 or IPv6 prefixes in CIDR notation and justify the breadth of the proposed block.
+      placeholder: |-
+        192.0.2.0/24
+        2001:db8::/32
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-extensions
+    attributes:
+      label: Browser extensions
+      description: Provide browser or store, exact extension ID, name and affected version if known. Cite a public
+        reference.
+      placeholder: Browser / store | extension ID | version
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-hashes
+    attributes:
+      label: File hashes
+      description: Provide hash algorithm and exact digest with public evidence. Hashes may be supporting intelligence
+        rather than a supported blocklist format. Never attach the sample itself.
+      placeholder: SHA-256 | digest
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-phones
+    attributes:
+      label: Telephone numbers / scam-call indicators
+      description: Provide only publicly reportable abuse numbers, with international dialling code if known. Caller
+        ID may be spoofed; do not assume subscriber attribution.
+      placeholder: International number | context
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-rules
+    attributes:
+      label: Filtering / detection rules
+      description: Provide proposed defensive rules or match descriptions, target syntax and intended scope. Do
+        not include exploit payloads or offensive code.
+      placeholder: Target format | proposed defensive rule or match
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: ioc-other
+    attributes:
+      label: Other indicators
+      description: Describe other public indicators, their type, relevant context and proposed use.
+      placeholder: Indicator type | value | context
+      render: text
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |-
+        ## 4. Bulk submissions and per-indicator mapping
+
+        For larger submissions, use a sanitised CSV or TSV attachment or a public repository reference. Do not paste entire third-party datasets without permission. A short sample and an evidence map help maintainers review the proposed changes. These fields do not automatically import indicators.
+  - type: textarea
+    id: bulk-submission
+    attributes:
+      label: Bulk indicator file or source
+      description: Attach a safe text/CSV/TSV file or provide a public source reference, revision, retrieval date,
+        licence or redistribution terms, and approximate entry count. For a source refresh, describe the difference
+        from the existing data.
+      placeholder: |-
+        Source / attachment:
+        Revision / retrieval date:
+        Licence or permission:
+        Approximate count:
+        Change summary:
+    validations:
+      required: false
+  - type: textarea
+    id: indicator-mapping
+    attributes:
+      label: Per-indicator or group evidence mapping
+      description: Use one line per indicator or explicitly named group when actions, evidence, confidence or dates
+        differ. Link evidence to the reference names in the evidence section.
+      placeholder: indicator_or_group | action | type | source_ref | first_seen_utc | last_seen_utc | confidence
+        | target
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: 'Optional: related issue or pull request, suggested validation, relevant affiliations, review
+        notes or willingness to contribute. Disclose relevant conflicts of interest.'
+      placeholder: Related issue / PR, test plan or context...
+    validations:
+      required: false
+  - type: checkboxes
+    id: submission-checklist
+    attributes:
+      label: Submission checklist
+      description: Confirm the following before submitting.
+      options:
+        - label: I have searched existing issues for duplicates and reviewed the latest relevant definitions where
+            applicable, or explained why I could not.
+          required: true
+        - label: I have supplied relevant indicators, a bulk source, or a concrete definitions maintenance worklist,
+            with supporting evidence.
+          required: true
+        - label: I have distinguished observed facts from suspicion and have considered the impact on legitimate
+            resources.
+          required: true
+        - label: This submission is authorised for public release. I have removed sensitive information, excluded
+            live malware and exploit payloads, and defanged suspicious domains and URLs.
+          required: true
+        - label: I have the right to contribute this material and agree to the [contribution guidelines](https://github.com/chartingshow/crypto-firewall/blob/master/CONTRIBUTING.md)
+            and [Code of Conduct](https://github.com/chartingshow/crypto-firewall/blob/master/CODE_OF_CONDUCT.md).
+          required: true
