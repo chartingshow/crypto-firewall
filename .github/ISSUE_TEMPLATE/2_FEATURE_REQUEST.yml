@@ -1,0 +1,161 @@
+# Crypto Firewall — Enhancement Idea
+# Migrated from 2_FEATURE_REQUEST.md, preserving the original layout.
+
+name: "💡 Enhancement Idea"
+description: "Describe an enhancement idea, suggest improvements and include a checklist of proposed changes."
+labels:
+  - "enhancement 👍"
+  - "Needs Triage"
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Crypto Firewall!
+
+        Use this form to suggest new features, filtering capabilities, improvements to existing functionality or other project enhancements. Add a checklist of proposed changes so progress can be tracked.
+
+        For bulk threat submissions or routine definition updates, use the [Submit New Threats / Update Definitions](https://github.com/chartingshow/crypto-firewall/issues/new?template=5_UPDATE_DEFINITIONS.yml) form. For non-public security vulnerabilities, follow the repository's [Security Policy](https://github.com/chartingshow/crypto-firewall/blob/master/SECURITY.md).
+
+  - type: textarea
+    id: enhancement-idea
+    attributes:
+      label: "Enhancement idea"
+      description: "Replace the example with your proposed enhancement. Add one Markdown task per proposed change."
+      value: |
+        - [ ] e.g. Add a new protection capability to the firewall or improve existing definitions.
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description"
+      description: "Explain the idea, why it would be useful and how you would like it to work. Mention affected editions, modules, datasets or compatibility considerations if relevant."
+      placeholder: |
+        What would you like to improve?
+        Why would this be useful?
+        How should the enhancement work?
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Screenshots"
+      description: "Optional: attach screenshots, mock-ups or other safe examples that illustrate the idea."
+
+  - type: textarea
+    id: links
+    attributes:
+      label: "Links"
+      description: "Optional: add relevant documentation, references, related issues or supporting research. Defang suspicious URLs."
+
+  - type: markdown
+    attributes:
+      value: |
+        ## IOC — Indicators of compromise
+
+        Complete only the fields relevant to your enhancement. Most feature requests will not require any indicators. Leave unused fields blank.
+
+        Use one indicator per line. Defang suspicious domains and URLs (for example, `example[.]com` or `hxxps://example[.]com`). Include public supporting references where available. Do not submit credentials, seed phrases, private keys, personal information, live malware or non-public vulnerability details.
+
+  - type: textarea
+    id: ioc-i2p
+    attributes:
+      label: "I2P websites"
+      description: "List relevant I2P destinations or .i2p hostnames."
+
+  - type: textarea
+    id: ioc-ipfs
+    attributes:
+      label: "IPFS websites"
+      description: "List relevant IPFS gateway URLs or content identifiers (CIDs)."
+
+  - type: textarea
+    id: ioc-tor2web
+    attributes:
+      label: "Tor2web websites"
+      description: "List relevant Tor2web gateway addresses."
+
+  - type: textarea
+    id: ioc-tor
+    attributes:
+      label: "Tor websites"
+      description: "List relevant .onion service addresses."
+
+  - type: textarea
+    id: ioc-urls
+    attributes:
+      label: "URLs"
+      description: "List relevant complete URLs, with suspicious URLs defanged."
+
+  - type: textarea
+    id: ioc-folders
+    attributes:
+      label: "Folders"
+      description: "List relevant URL paths or directories, with their associated site if known."
+
+  - type: textarea
+    id: ioc-subdomains
+    attributes:
+      label: "Subdomains"
+      description: "List relevant fully qualified subdomains."
+
+  - type: textarea
+    id: ioc-domains
+    attributes:
+      label: "Domains"
+      description: "List relevant domain names."
+
+  - type: textarea
+    id: ioc-packages
+    attributes:
+      label: "Package names"
+      description: "List relevant package names, ecosystems and versions if known."
+
+  - type: textarea
+    id: ioc-ips
+    attributes:
+      label: "IP addresses"
+      description: "List relevant IPv4 or IPv6 addresses."
+
+  - type: textarea
+    id: ioc-asns
+    attributes:
+      label: "ASNs"
+      description: "List relevant autonomous system numbers and operator names if known."
+
+  - type: textarea
+    id: ioc-emails
+    attributes:
+      label: "Email addresses"
+      description: "List relevant publicly shareable email indicators; defang suspicious addresses."
+
+  - type: textarea
+    id: ioc-wallets
+    attributes:
+      label: "Wallet addresses"
+      description: "List public wallet addresses with their blockchain or network."
+
+  - type: textarea
+    id: ioc-transactions
+    attributes:
+      label: "Blockchain transactions"
+      description: "List transaction hashes with their blockchain or network."
+
+  - type: textarea
+    id: ioc-mining-pools
+    attributes:
+      label: "Mining pool addresses"
+      description: "List relevant mining pool endpoints and ports or protocols if known."
+
+  - type: checkboxes
+    id: submission-checklist
+    attributes:
+      label: "Submission checklist"
+      options:
+        - label: "I have searched existing issues to avoid duplicate enhancement requests."
+          required: true
+        - label: "I have removed sensitive information and defanged any suspicious domains or URLs, where applicable."
+          required: true
