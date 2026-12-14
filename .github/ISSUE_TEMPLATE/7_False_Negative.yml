@@ -1,0 +1,183 @@
+name: "False Negative Report"
+description: "Report a malicious, fraudulent or unwanted resource that is missing from Crypto Firewall or is not being detected."
+title: "[False Negative]: "
+labels: ["False Negative", "Needs Triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Crypto Firewall.
+
+        Use this form to report missing threat intelligence, an unblocked malicious resource, or unwanted content within the project's filtering scope. For incorrect blocking or website breakage, use the False Positive Report instead.
+
+        Search [existing issues](https://github.com/chartingshow/crypto-firewall/issues?q=is%3Aissue) before submitting. For vulnerabilities in Crypto Firewall itself, follow our [Security Policy](https://github.com/chartingshow/crypto-firewall/blob/master/SECURITY.md).
+
+        **Public report safety:** Defang malicious or suspicious domains and URLs (e.g. `example[.]com` or `hxxps://example[.]com/path`). Do not include private keys, seed phrases, credentials, personal information, sensitive URL parameters, or live malware attachments. Do not revisit a threat or interact with malicious content to collect evidence.
+
+        Reports are subject to independent review. Submission does not guarantee inclusion in a blocklist.
+
+  - type: textarea
+    id: indicators
+    attributes:
+      label: "Resource or indicator to investigate"
+      description: "Enter the suspected indicator of compromise (IOC) or unwanted resource. Use one entry per line; group only closely related entries. Defang suspicious domains and URLs."
+      placeholder: |
+        example[.]com
+        hxxps://example[.]com/path
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: indicator-type
+    attributes:
+      label: "Resource or indicator type"
+      description: "Select the most relevant type."
+      options:
+        - Domain / subdomain
+        - URL
+        - IPv4 / IPv6 address
+        - CIDR range / network
+        - Autonomous system number (ASN)
+        - Cryptocurrency wallet address
+        - Cryptocurrency transaction hash
+        - Mining pool
+        - Email address
+        - Telephone number / spam-call resource
+        - Browser extension / software package
+        - Network or cosmetic filtering rule
+        - Other / unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: threat-category
+    attributes:
+      label: "Threat or content category"
+      description: "Select the suspected categories that apply. Choose Unknown if you are unsure."
+      multiple: true
+      options:
+        - Phishing / credential theft
+        - Bank phishing
+        - Scam / fraud
+        - Pig butchering / investment scam
+        - Malware / malicious scripts
+        - Ransomware / extortion
+        - Cryptojacking / malicious mining
+        - Botnet / command and control (C2)
+        - Malicious infrastructure / hosting abuse
+        - Malicious browser extension / software package
+        - Potentially unwanted program (PUP)
+        - Malicious wallet / suspicious transaction
+        - Sanctions / OFAC compliance
+        - Email abuse / spam calls
+        - Advertising / tracking / crypto annoyances
+        - Misleading content / fake news
+        - Other abuse
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: filter-list
+    attributes:
+      label: "Crypto Firewall edition or dataset"
+      description: "Select the affected list, module or dataset, if known."
+      multiple: true
+      options:
+        - Lite Version
+        - Full Version
+        - Mega Version
+        - Beta Version
+        - Hosts - Domains Only
+        - Hosts - Domains and IPs
+        - Crypto Annoyances
+        - Individual filter module
+        - Standalone blocklist / threat intelligence dataset
+        - OFAC sanctions dataset
+        - Other
+        - Unknown / not applicable
+    validations:
+      required: false
+
+  - type: input
+    id: source-file
+    attributes:
+      label: "Affected file, module or list URL"
+      description: "If known, provide the repository path, list subscription URL, relevant module or proposed upstream source."
+      placeholder: "src/blacklists/full-version.txt"
+    validations:
+      required: false
+
+  - type: input
+    id: environment
+    attributes:
+      label: "Filtering software and environment"
+      description: "Include the application, version, browser or operating system, where applicable."
+      placeholder: "e.g. Brave, uBlock Origin, Pi-hole, NextDNS, pfSense, Suricata"
+    validations:
+      required: false
+
+  - type: input
+    id: list-version
+    attributes:
+      label: "Filter list version or last update"
+      description: "Provide the list version, commit SHA or last successful update date, if known."
+      placeholder: "YYYY-MM-DD or commit SHA"
+    validations:
+      required: false
+
+  - type: textarea
+    id: explanation
+    attributes:
+      label: "Why should this resource be blocked or classified?"
+      description: "Describe the observed activity, its impact, and why the resource falls within Crypto Firewall's scope. Distinguish confirmed findings from suspicions. Disclose any relevant relationship to the resource."
+      placeholder: "Describe the threat or unwanted behaviour and how it was identified."
+    validations:
+      required: true
+
+  - type: textarea
+    id: detection-details
+    attributes:
+      label: "Detection or filtering details"
+      description: "If applicable, describe what was allowed or missed, whether the indicator is absent from the list or an existing rule failed to match, and any relevant sanitised logs. Do not revisit malicious resources to test them."
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Supporting evidence and references"
+      description: "Provide specific evidence such as safe public threat intelligence references, screenshots, sanitised logs or observed behaviour. For blockchain entries, include the network and public explorer reference; for sanctions claims, cite an authoritative source. If only firsthand evidence is available, describe it here."
+    validations:
+      required: true
+
+  - type: input
+    id: first-observed
+    attributes:
+      label: "Date first observed"
+      placeholder: "YYYY-MM-DD (UTC if known)"
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional context"
+      description: "Optional: propose a narrowly scoped rule or dataset, mention an upstream reference, or describe related indicators."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Submission checklist"
+      options:
+        - label: "I have searched for existing reports to avoid duplicates."
+          required: true
+        - label: "I have checked the latest available Crypto Firewall list where applicable, or explained why I could not."
+          required: true
+        - label: "I have removed sensitive information and defanged suspicious domains and URLs."
+          required: true
+        - label: "I agree to follow the project's [Code of Conduct](https://github.com/chartingshow/crypto-firewall/blob/master/CODE_OF_CONDUCT.md)."
+          required: true
