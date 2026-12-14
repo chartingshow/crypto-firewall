@@ -1,0 +1,175 @@
+name: "🐛 Bug Report"
+description: "Report a software, filtering, compatibility, automation or functional defect in Crypto Firewall."
+title: "[Bug]: "
+labels: ["bug 🐛", "Needs Triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before submitting a bug report
+
+        Thank you for helping improve Crypto Firewall. Use this form for reproducible defects in filtering, list generation, compatibility, scripts, automation or other project functionality.
+
+        - Search [existing issues](https://github.com/chartingshow/crypto-firewall/issues?q=is%3Aissue) before submitting a new report.
+        - For an incorrectly blocked or classified resource or website breakage caused by a filtering rule, use the [False Positive Report](https://github.com/chartingshow/crypto-firewall/issues/new?template=false-positive.yml).
+        - For a missing threat or unwanted resource, use the [False Negative Report](https://github.com/chartingshow/crypto-firewall/issues/new?template=false-negative.yml).
+        - For security vulnerabilities in Crypto Firewall itself, follow the [Security Policy](https://github.com/chartingshow/crypto-firewall/blob/master/SECURITY.md) rather than posting sensitive details publicly.
+
+        **Public report safety:** Remove credentials, private keys, seed phrases, access tokens, personal information and sensitive URL parameters from reports and attachments. Defang suspicious URLs and domains (e.g. `hxxps://example[.]com`). Do not upload live malware or disable security protections solely to reproduce a problem.
+
+  - type: dropdown
+    id: bug-category
+    attributes:
+      label: "Bug category"
+      description: "Select the category that best describes the defect."
+      options:
+        - Filter syntax / rule processing
+        - Filter list generation / compilation
+        - List subscription / download / update failure
+        - Dataset format / integrity / parsing
+        - Browser / content blocker compatibility
+        - DNS / hosts / firewall compatibility
+        - Scripts / tools / dependencies
+        - GitHub Actions / build / release automation
+        - Documentation / broken project links
+        - Performance / resource usage
+        - Other / unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: filter-list
+    attributes:
+      label: "Crypto Firewall edition or dataset"
+      description: "Select the affected editions or datasets, if applicable."
+      multiple: true
+      options:
+        - Lite Version
+        - Full Version
+        - Mega Version
+        - Beta Version
+        - Hosts - Domains Only
+        - Hosts - Domains and IPs
+        - Crypto Annoyances
+        - Individual filter module
+        - Standalone blocklist / threat intelligence dataset
+        - OFAC sanctions dataset
+        - Other
+        - Unknown / not applicable
+    validations:
+      required: false
+
+  - type: input
+    id: source-file
+    attributes:
+      label: "Affected file, module or list URL"
+      description: "Provide the repository path, subscription URL, workflow name or component, if known. Remove any sensitive URL parameters."
+      placeholder: "e.g. a repository file path, list URL or workflow name"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Bug description and actual behaviour"
+      description: "Describe what is happening, including any error messages and the impact on functionality."
+      placeholder: "What went wrong? Which functionality is affected?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behaviour
+    attributes:
+      label: "Expected behaviour"
+      description: "Describe what should happen instead."
+      placeholder: "What should Crypto Firewall or the affected component do?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Steps to reproduce"
+      description: "Provide numbered steps and any relevant prerequisites. If the issue cannot be reproduced reliably, explain what happened and under which conditions."
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: "Reproducibility"
+      description: "How often does the issue occur?"
+      options:
+        - Always / every attempt
+        - Frequently
+        - Intermittently
+        - Observed once
+        - Unknown / not applicable
+    validations:
+      required: false
+
+  - type: input
+    id: list-version
+    attributes:
+      label: "Crypto Firewall version or last update"
+      description: "Enter the list version, release, commit SHA or last successful update date, if known."
+      placeholder: "YYYY-MM-DD, release tag or commit SHA"
+    validations:
+      required: false
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Environment and configuration"
+      description: "Provide only relevant details such as browser, filtering software, operating system, runtime versions, enabled lists and settings. Do not include secrets."
+      placeholder: |
+        Operating system / platform:
+        Browser and version:
+        Filtering software and version:
+        Enabled lists / relevant settings:
+        Runtime / build environment (if applicable):
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Relevant logs and error messages"
+      description: "Paste sanitised console output, filtering logs, build errors or other diagnostic messages."
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Supporting evidence and references"
+      description: "Attach screenshots or sanitised diagnostic files, or link to relevant issues, workflow runs or commits. Do not upload live malware or sensitive information."
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional context"
+      description: "Optional: include when the bug began, the last known working version, attempted troubleshooting, a workaround or a suggested fix."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Submission checklist"
+      options:
+        - label: "I have searched for existing reports to avoid duplicates."
+          required: true
+        - label: "I have checked the latest available Crypto Firewall version or list where applicable, or explained why I could not."
+          required: true
+        - label: "I have removed sensitive information and defanged suspicious domains and URLs."
+          required: true
+        - label: "I agree to follow the project's [Code of Conduct](https://github.com/chartingshow/crypto-firewall/blob/master/CODE_OF_CONDUCT.md)."
+          required: true
