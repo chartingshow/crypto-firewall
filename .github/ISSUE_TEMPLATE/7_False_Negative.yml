@@ -1,4 +1,4 @@
-name: "False Negative Report"
+name: "🔴 False Negative Report"
 description: "Report a malicious, fraudulent or unwanted resource that is missing from Crypto Firewall or is not being detected."
 title: "[False Negative]: "
 labels: ["False Negative", "Needs Triage"]
