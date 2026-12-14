@@ -1,4 +1,4 @@
-name: "False Positive Report"
+name: "🟠 False Positive Report"
 description: "Report a legitimate resource incorrectly blocked or classified, or a filtering rule causing unintended breakage."
 title: "[False Positive]: "
 labels: ["False Positive", "Needs Triage"]
